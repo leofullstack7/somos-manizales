@@ -1,0 +1,2351 @@
+# SOMOS MANIZALES
+
+## Plataforma digital de solidaridad, respuesta y reconstrucción de Manizales
+
+Quiero que diseñes y desarrolles una aplicación web completa, funcional, desplegable y preparada para producción llamada:
+
+# SOMOS MANIZALES
+
+No quiero una maqueta, un prototipo visual ni únicamente un frontend. Quiero construir una aplicación real, con frontend, backend, base de datos, almacenamiento, autenticación administrativa, panel de control y arquitectura preparada para ser desplegada.
+
+La aplicación debe desarrollarse principalmente para **dispositivos móviles**, pero debe ser completamente responsive y ofrecer una experiencia excelente también en computadores de escritorio y tablets.
+
+Stack principal:
+
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* shadcn/ui cuando aporte valor
+* Supabase como backend y base de datos
+* Supabase Storage para fotografías
+* Supabase Auth para usuarios administrativos y operadores
+* PostgreSQL de Supabase
+* Vercel para despliegue
+* Arquitectura preparada para incorporar posteriormente WhatsApp, SMS, mapas, empresas de transporte, sistemas de pago y otras APIs.
+
+---
+
+# 1. CONTEXTO DEL PROYECTO
+
+Manizales atraviesa una emergencia causada por un terremoto de magnitud 7.4 ocurrido el 10 de agosto de 2026.
+
+Muchas familias han sufrido daños en sus viviendas, han perdido pertenencias y requieren alimentos, elementos de higiene, alojamiento, ropa, ayudas para niños, atención relacionada con salud y otros elementos esenciales.
+
+Al mismo tiempo, miles de ciudadanos, empresas y organizaciones quieren ayudar, pero existe un problema:
+
+**la oferta de ayuda y las necesidades no están coordinadas.**
+
+El Banco Arquidiocesano de Alimentos de Manizales será uno de los principales actores de recepción y coordinación, pero NO recibirá todas las categorías de artículos.
+
+Inicialmente recibe:
+
+* alimentos;
+* pañales;
+* toallas higiénicas;
+* determinados elementos de higiene;
+* aportes económicos mediante los canales institucionales autorizados.
+
+No recibe actualmente:
+
+* ropa;
+* medicamentos.
+
+Esto NO significa que esas necesidades deban excluirse de la plataforma.
+
+La plataforma debe poder registrar cualquier necesidad legítima y posteriormente canalizarla hacia el aliado, organización, institución o mecanismo apropiado.
+
+Por lo tanto:
+
+**Somos Manizales NO es simplemente una plataforma del Banco Arquidiocesano.**
+
+Debe concebirse como:
+
+> Una red digital que conecta las necesidades reales de Manizales con las personas, organizaciones y empresas que tienen la capacidad de ayudar.
+
+El Banco Arquidiocesano será uno de los nodos centrales de la red.
+
+---
+
+# 2. PRINCIPIO FUNDAMENTAL
+
+NO construir un marketplace donde un desconocido contacte directamente a una familia damnificada.
+
+La arquitectura conceptual correcta es:
+
+DONANTE
+↓
+SOMOS MANIZALES
+↓
+OPERADOR / ORGANIZACIÓN / ALIADO
+↓
+BENEFICIARIO
+
+Debe existir protección de datos personales.
+
+Nunca mostrar públicamente:
+
+* dirección exacta de damnificados;
+* documento de identidad;
+* teléfono personal;
+* ubicación exacta de vivienda;
+* datos sensibles;
+* fotografías privadas que permitan identificar fácilmente situaciones vulnerables, salvo autorización y necesidad operativa.
+
+El público podrá conocer información anonimizada como:
+
+**La Enea**
+
+Familia de 5 personas
+
+2 niños
+
+Necesita:
+
+* alimentos;
+* pañales;
+* elementos de higiene.
+
+Estado:
+
+VERIFICADA
+
+---
+
+# 3. OBJETIVO DE EXPERIENCIA
+
+La plataforma debe transmitir inmediatamente:
+
+* esperanza;
+* solidaridad;
+* confianza;
+* transparencia;
+* urgencia sin generar pánico;
+* sentido de comunidad;
+* facilidad de uso.
+
+No quiero estética gubernamental.
+
+No quiero estética de ONG anticuada.
+
+No quiero una página llena de formularios grises.
+
+No quiero que parezca una plataforma SaaS corporativa.
+
+Debe sentirse:
+
+**humana + contemporánea + cálida + tecnológica + muy Manizales.**
+
+---
+
+# 4. DISEÑO VISUAL
+
+Diseñar una identidad propia para Somos Manizales.
+
+Utilizar predominantemente:
+
+* blanco cálido;
+* tonos crema muy claros;
+* grises cálidos;
+* rojo profundo inspirado en la identidad del Banco Arquidiocesano;
+* rojo coral o terracota para algunos estados;
+* tonos verdes suaves para estados satisfactorios;
+* colores de apoyo sobrios.
+
+NO convertir toda la interfaz en roja.
+
+El rojo debe funcionar como:
+
+* acento;
+* llamada a la acción;
+* indicador de solidaridad;
+* elemento emocional;
+* elemento de identidad.
+
+El resultado debe ser elegante.
+
+Puede incorporar referencias visuales extremadamente sutiles a:
+
+* montañas;
+* relieve;
+* topografía;
+* paisaje de Manizales;
+* líneas del horizonte;
+* cordillera.
+
+Evitar ilustraciones infantiles o genéricas.
+
+Usar:
+
+* grandes espacios blancos;
+* tarjetas suaves;
+* bordes grandes y agradables;
+* sombras extremadamente sutiles;
+* degradados discretos;
+* microanimaciones;
+* transiciones;
+* skeleton loaders;
+* estados visuales;
+* feedback inmediato de acciones.
+
+La interfaz debe sentirse viva.
+
+---
+
+# 5. MOBILE FIRST
+
+Diseñar primero considerando una pantalla móvil de aproximadamente 390 px.
+
+Después adaptar progresivamente a:
+
+* tablet;
+* laptop;
+* desktop.
+
+En celular:
+
+* botones grandes;
+* targets táctiles cómodos;
+* formularios de pocos pasos;
+* una pregunta por pantalla cuando sea conveniente;
+* navegación inferior cuando aporte valor;
+* botones CTA sticky en determinadas pantallas;
+* inputs grandes;
+* carga de fotografías desde cámara;
+* fotografías comprimidas antes de enviarse;
+* evitar componentes pesados;
+* optimizar para conexiones móviles lentas.
+
+Aplicar PWA-ready architecture si resulta razonable.
+
+---
+
+# 6. HOME — IMPACTO INMEDIATO
+
+La primera pantalla debe generar conexión emocional sin bloquear las acciones importantes.
+
+Ejemplo conceptual:
+
+SOMOS MANIZALES
+
+## Cuando Manizales nos necesita, respondemos juntos.
+
+Texto breve:
+
+Una red para conectar a quienes necesitan ayuda con quienes pueden brindarla.
+
+Mostrar inmediatamente dos botones principales enormes:
+
+# NECESITO AYUDA
+
+y
+
+# QUIERO APORTAR
+
+Debajo incorporar un tercer CTA destacado pero diferente:
+
+### ESTOY FUERA DE MANIZALES
+
+**También quiero ayudar**
+
+Debe sentirse tan importante como los anteriores, pero sin competir visualmente con la emergencia local.
+
+---
+
+# 7. INDICADORES EN HOME
+
+Debajo mostrar indicadores reales obtenidos desde Supabase.
+
+Por ejemplo:
+
+**428**
+familias registradas
+
+**193**
+necesidades atendidas
+
+**97**
+donaciones coordinadas
+
+**26**
+voluntarios activos
+
+Estos datos NO deben estar hardcodeados.
+
+El administrador puede elegir cuáles indicadores aparecen públicamente.
+
+Añadir posteriormente:
+
+### Lo que Manizales necesita hoy
+
+Mostrar categorías prioritarias:
+
+🥫 Alimentos
+Urgencia alta
+
+👶 Pañales
+Urgencia crítica
+
+🧴 Higiene
+Urgencia alta
+
+🛏️ Cobijas
+Urgencia media
+
+Cada categoría tendrá:
+
+* icono;
+* nombre;
+* cantidad aproximada;
+* prioridad;
+* indicador visual;
+* CTA.
+
+Los datos deben actualizarse desde la administración.
+
+---
+
+# 8. FLUJO "NECESITO AYUDA"
+
+Crear un formulario tipo wizard extremadamente simple.
+
+No mostrar 20 campos simultáneamente.
+
+### Paso 1
+
+Pregunta:
+
+## ¿Qué necesitas?
+
+Permitir selección múltiple.
+
+Categorías iniciales:
+
+* alimentos;
+* agua;
+* pañales;
+* toallas higiénicas;
+* elementos de aseo;
+* ropa;
+* cobijas;
+* colchones;
+* alojamiento temporal;
+* ayuda para vivienda;
+* necesidades relacionadas con salud;
+* otro.
+
+IMPORTANTE:
+
+**Todas estas categorías deben ser administrables.**
+
+El administrador puede:
+
+* crear;
+* editar;
+* activar;
+* desactivar;
+* ordenar;
+* poner icono;
+* cambiar nombre;
+* agregar descripción;
+* cambiar prioridad;
+* definir organización responsable.
+
+No hardcodear el sistema alrededor de las categorías actuales.
+
+---
+
+# 9. DETALLE DE LA NECESIDAD
+
+Preguntar:
+
+### Cuéntanos brevemente qué necesitas.
+
+Textarea.
+
+Después solicitar:
+
+* número de integrantes del hogar;
+* adultos;
+* niños;
+* bebés;
+* adultos mayores;
+* personas con discapacidad, de manera opcional;
+* observaciones especiales.
+
+No solicitar datos innecesariamente sensibles.
+
+---
+
+# 10. UBICACIÓN
+
+Solicitar:
+
+* barrio / vereda;
+* sector;
+* dirección exacta;
+* referencia de ubicación;
+* ubicación GPS opcional.
+
+La dirección exacta será privada.
+
+Nunca deberá aparecer en las vistas públicas.
+
+Preparar arquitectura para utilizar Mapbox o Google Maps posteriormente.
+
+---
+
+# 11. DATOS DE CONTACTO
+
+Solicitar:
+
+* nombre;
+* celular;
+* WhatsApp si es diferente;
+* correo opcional.
+
+Incluir consentimiento de tratamiento de datos.
+
+Preparar arquitectura para posteriormente verificar el celular mediante OTP/SMS/WhatsApp.
+
+Para MVP puede implementarse sin OTP si esto evita dependencias externas, pero dejar preparado el sistema.
+
+---
+
+# 12. FOTOGRAFÍAS
+
+Permitir adjuntar fotografías opcionales.
+
+Ejemplo:
+
+* daños de vivienda;
+* situación general;
+* necesidad específica.
+
+Las fotografías deben:
+
+* almacenarse en Supabase Storage;
+* comprimirse;
+* tener reglas de acceso;
+* NO publicarse automáticamente.
+
+El operador decidirá posteriormente cuáles pueden hacerse públicas.
+
+---
+
+# 13. FINALIZACIÓN DE SOLICITUD
+
+Después de enviar:
+
+Mostrar una pantalla humana.
+
+Ejemplo:
+
+❤️
+
+## Recibimos tu solicitud.
+
+Tu número de seguimiento es:
+
+# SM-00281
+
+Nuestro equipo revisará la información para poder canalizar la ayuda correctamente.
+
+Permitir:
+
+**Consultar mi solicitud**
+
+---
+
+# 14. ESTADOS DE SOLICITUD
+
+Crear estados configurables.
+
+Inicialmente:
+
+* recibida;
+* pendiente de revisión;
+* verificada;
+* priorizada;
+* en búsqueda de ayuda;
+* ayuda asignada;
+* en preparación;
+* en ruta;
+* parcialmente atendida;
+* atendida;
+* cerrada;
+* rechazada;
+* duplicada.
+
+Debe existir historial completo de cambios.
+
+Ejemplo:
+
+12 AGO — Solicitud recibida
+12 AGO — Verificada
+13 AGO — Donación asignada
+13 AGO — En ruta
+13 AGO — Entregada
+
+---
+
+# 15. NECESIDADES PARCIALES
+
+Una familia puede solicitar:
+
+* alimentos;
+* pañales;
+* cobijas.
+
+Puede recibir alimentos y seguir necesitando las otras dos cosas.
+
+Por lo tanto NO manejar solamente un estado general.
+
+Cada necesidad individual debe poder tener estado independiente.
+
+Ejemplo:
+
+Alimentos ✅ Atendido
+
+Pañales 🟡 Pendiente
+
+Cobijas 🔴 Urgente
+
+---
+
+# 16. QUIERO APORTAR
+
+Al seleccionar:
+
+# QUIERO APORTAR
+
+mostrar una experiencia visual con opciones.
+
+Pregunta:
+
+## ¿Cómo quieres ayudar?
+
+Opciones:
+
+### Tengo productos para donar
+
+### Quiero comprar algo que hace falta
+
+### Quiero aportar dinero
+
+### Tengo transporte
+
+### Quiero ser voluntario
+
+### Puedo ofrecer alojamiento
+
+### Soy una empresa u organización
+
+### Otra forma de ayudar
+
+Todas las opciones deben ser administrables.
+
+---
+
+# 17. TENGO PRODUCTOS PARA DONAR
+
+Mostrar primero:
+
+## Lo que más necesitamos en este momento
+
+Ordenar categorías automáticamente o según prioridad establecida por administrador.
+
+Después preguntar:
+
+¿Qué puedes donar?
+
+Cantidad aproximada.
+
+Descripción.
+
+Fotografía opcional.
+
+¿Dónde está la donación?
+
+Nombre.
+
+Celular.
+
+Dirección.
+
+Después:
+
+### ¿Puedes llevarla a un punto de recepción?
+
+* Sí
+* Necesito que la recojan
+
+---
+
+# 18. RECOGIDA DE DONACIONES
+
+Si selecciona:
+
+**Necesito que la recojan**
+
+crear una orden logística.
+
+Estados:
+
+* solicitada;
+* pendiente de asignación;
+* asignada;
+* recogida programada;
+* conductor en camino;
+* recogida;
+* en tránsito;
+* entregada al centro;
+* cancelada.
+
+Asignar:
+
+* conductor;
+* vehículo;
+* organización;
+* hora estimada;
+* observaciones;
+* teléfono.
+
+Crear vista especial para logística.
+
+---
+
+# 19. PUNTOS DE ACOPIO
+
+Crear sección:
+
+# Dónde entregar
+
+Los puntos NO deben estar hardcodeados.
+
+Tabla administrable:
+
+* nombre;
+* organización;
+* dirección;
+* mapa;
+* teléfono;
+* horario;
+* fotografía;
+* categorías que recibe;
+* categorías que NO recibe;
+* estado abierto/cerrado;
+* fecha de vigencia.
+
+Ejemplo:
+
+## Banco Arquidiocesano de Alimentos
+
+RECIBE:
+
+✓ alimentos
+✓ pañales
+✓ higiene
+
+NO RECIBE:
+
+✕ ropa
+✕ medicamentos
+
+---
+
+# 20. CANALIZACIÓN AUTOMÁTICA
+
+Cada categoría debe poder tener asociado uno o varios destinos autorizados.
+
+Ejemplo conceptual:
+
+ALIMENTOS
+→ Banco Arquidiocesano
+
+PAÑALES
+→ Banco Arquidiocesano
+
+ROPA
+→ Organización aliada X
+
+MASCOTAS
+→ organización animalista
+
+SALUD
+→ entidad sanitaria
+
+ALOJAMIENTO
+→ operador correspondiente
+
+El administrador controla estas reglas.
+
+---
+
+# 21. MEDICAMENTOS
+
+Tratar de forma especial.
+
+NO permitir un marketplace de medicamentos.
+
+NO permitir:
+
+“Me sobraron medicamentos y quiero donarlos a una persona”.
+
+Cuando alguien indique una necesidad relacionada con medicamentos o salud:
+
+Crear:
+
+### CASO DE SALUD PARA CANALIZACIÓN
+
+La plataforma podrá registrar:
+
+* situación;
+* medicamento que la persona manifiesta necesitar;
+* fotografía de fórmula médica opcional y privada;
+* contacto;
+* ubicación.
+
+Pero solo una organización sanitaria autorizada podrá gestionarlo.
+
+Agregar aviso:
+
+> Por seguridad, Somos Manizales no coordina intercambios directos de medicamentos entre particulares. Esta solicitud será canalizada hacia entidades autorizadas.
+
+El administrador puede modificar este protocolo.
+
+---
+
+# 22. ROPA
+
+Permitir necesidades y donaciones de ropa aunque el Banco Arquidiocesano no las reciba.
+
+El sistema debe indicar:
+
+> El Banco Arquidiocesano no recibe actualmente esta categoría.
+
+y presentar inmediatamente:
+
+### Puedes llevarla a:
+
+[ALIADO AUTORIZADO]
+
+Esto permite resolver la necesidad sin convertir al Banco Arquidiocesano en receptor de todo.
+
+---
+
+# 23. ESTOY FUERA DE MANIZALES
+
+Crear un módulo completo.
+
+NO debe ser simplemente un enlace.
+
+Título:
+
+# Aunque estés lejos, también puedes estar cerca.
+
+Texto:
+
+Desde cualquier ciudad puedes ayudar a Manizales.
+
+Preguntar:
+
+## ¿Desde dónde quieres ayudar?
+
+Ciudad
+
+Departamento
+
+País
+
+Después mostrar:
+
+### 1. Donar dinero
+
+Canales oficiales configurados por administrador.
+
+### 2. Comprar lo que Manizales necesita
+
+Permitir consultar una lista actualizada de necesidades.
+
+Posteriormente esta función podrá conectarse con comercios aliados.
+
+Ejemplo:
+
+“Comprar un kit de alimentos”
+
+El usuario paga directamente a un comercio aliado.
+
+El comercio prepara los productos en Manizales.
+
+El centro coordinador los recoge o recibe.
+
+Esta modalidad es MUY importante porque evita pagar transporte de mercancía desde Bogotá, Medellín, Cali u otras ciudades cuando puede adquirirse directamente en Manizales.
+
+Preparar la arquitectura para esta modalidad.
+
+### 3. Enviar una donación física
+
+La persona registra:
+
+* ciudad de origen;
+* artículo;
+* peso aproximado;
+* dimensiones aproximadas;
+* fotografías opcionales.
+
+El sistema mostrará posteriormente operadores logísticos autorizados.
+
+IMPORTANTE:
+
+No afirmar que existe alianza con ninguna empresa hasta que el administrador la active.
+
+Crear entidad:
+
+LOGISTICS_PARTNERS
+
+con campos:
+
+* nombre;
+* logo;
+* descripción;
+* URL;
+* ciudades;
+* categorías permitidas;
+* descuento;
+* tarifa solidaria;
+* instrucciones;
+* estado;
+* fecha inicio;
+* fecha fin;
+* código promocional;
+* número de convenio.
+
+Preparar para potenciales alianzas con empresas nacionales de logística.
+
+### 4. Crear campaña en mi ciudad
+
+Añadir opción:
+
+## Quiero organizar un punto de recolección
+
+Formulario para:
+
+* persona responsable;
+* organización;
+* ciudad;
+* teléfono;
+* capacidad;
+* dirección;
+* días disponibles;
+* categorías;
+* transporte disponible.
+
+No publicar automáticamente.
+
+Debe ser aprobado por administrador.
+
+### 5. Soy una empresa
+
+Permitir ofrecer:
+
+* transporte;
+* alimentos;
+* maquinaria;
+* bodegas;
+* alojamiento;
+* dinero;
+* personal;
+* vehículos;
+* materiales;
+* tecnología;
+* otros recursos.
+
+---
+
+# 24. ALIADOS EXTERNOS
+
+Crear una sección muy visible:
+
+# Otras formas de encontrar ayuda
+
+Debe poder contener tarjetas configurables.
+
+Ejemplos:
+
+### BUSCO A UNA PERSONA
+
+Icono.
+
+Descripción:
+
+Consulta las plataformas habilitadas para búsqueda y reunificación de personas.
+
+Botón:
+
+**Buscar personas**
+
+URL administrable.
+
+Abrir enlace externo correctamente.
+
+---
+
+### MASCOTAS
+
+Descripción:
+
+Consulta animales encontrados, perdidos, rescatados o que necesitan ayuda.
+
+Botón:
+
+**Ver red de mascotas**
+
+URL administrable.
+
+---
+
+El administrador podrá crear ilimitadas tarjetas similares.
+
+Campos:
+
+* título;
+* descripción;
+* icono;
+* imagen;
+* URL;
+* CTA;
+* tipo;
+* orden;
+* destacado;
+* color;
+* activo/inactivo.
+
+Ejemplos futuros:
+
+* personas desaparecidas;
+* mascotas;
+* alojamientos;
+* mapas oficiales;
+* hospitales;
+* voluntariado;
+* información de emergencia;
+* daños en infraestructura;
+* donaciones empresariales.
+
+---
+
+# 25. NO DUPLICAR SERVICIOS
+
+Somos Manizales debe funcionar como HUB.
+
+Si otra organización ya tiene una excelente plataforma para mascotas, desaparecidos, alojamientos u otra necesidad:
+
+NO reconstruirla necesariamente.
+
+Crear un módulo de aliado y redireccionar.
+
+La administración decide.
+
+---
+
+# 26. PANEL ADMINISTRATIVO
+
+Esta es una de las partes MÁS importantes del proyecto.
+
+Ruta protegida:
+
+/admin
+
+Crear dashboard profesional.
+
+El administrador debe tener MUCHO poder sobre la plataforma sin tocar código.
+
+---
+
+# 27. ADMIN — DASHBOARD
+
+Mostrar:
+
+Solicitudes nuevas
+
+Pendientes de verificar
+
+Casos críticos
+
+Familias atendidas
+
+Donaciones ofrecidas
+
+Donaciones disponibles
+
+Recogidas pendientes
+
+En tránsito
+
+Entregas realizadas
+
+Voluntarios
+
+Empresas registradas
+
+Necesidades por categoría
+
+Necesidades por barrio
+
+Necesidades por día
+
+---
+
+# 28. ADMIN — SOLICITUDES
+
+Tabla avanzada con:
+
+* búsqueda;
+* filtros;
+* estados;
+* barrio;
+* categoría;
+* prioridad;
+* fecha;
+* responsable;
+* verificación;
+* duplicados.
+
+Abrir solicitud en panel lateral o pantalla detalle.
+
+Permitir:
+
+* editar;
+* verificar;
+* rechazar;
+* cambiar prioridad;
+* asignar operador;
+* agregar comentarios internos;
+* agregar documentos;
+* cambiar estado;
+* marcar necesidades individuales;
+* vincular donación;
+* registrar entrega.
+
+---
+
+# 29. PRIORIDADES
+
+Inicialmente:
+
+🔴 Crítica
+🟠 Alta
+🟡 Media
+🟢 Normal
+
+Pero las prioridades deben ser administrables.
+
+El administrador puede ajustar manualmente cualquier caso.
+
+---
+
+# 30. MATCHING
+
+Crear sistema básico para relacionar:
+
+NECESIDAD
+
+con
+
+DONACIÓN
+
+Ejemplo:
+
+Familia necesita:
+
+Pañales talla M, 2 paquetes.
+
+Donante ofrece:
+
+4 paquetes pañales M.
+
+El administrador puede asignar:
+
+2 paquetes → SM-00281
+
+2 paquetes → SM-00302
+
+Registrar movimientos.
+
+Diseñar arquitectura para posteriormente incorporar recomendaciones automáticas.
+
+---
+
+# 31. INVENTARIO
+
+Crear módulo de inventario.
+
+Productos recibidos:
+
+* categoría;
+* producto;
+* cantidad;
+* unidad;
+* lote opcional;
+* fecha vencimiento cuando aplique;
+* centro;
+* ubicación;
+* estado.
+
+Movimientos:
+
+ENTRADA
+
+SALIDA
+
+RESERVA
+
+TRASLADO
+
+AJUSTE
+
+ENTREGA
+
+Mantener trazabilidad.
+
+---
+
+# 32. ADMIN — CONFIGURACIÓN TOTAL
+
+Crear un CMS interno.
+
+El administrador debe poder modificar:
+
+## HOME
+
+* título;
+* subtítulo;
+* textos;
+* CTA;
+* banners;
+* fotografías;
+* alertas;
+* estadísticas visibles.
+
+## CATEGORÍAS
+
+Crear/editarlas/eliminarlas/desactivarlas.
+
+## NECESIDADES PRIORITARIAS
+
+Cambiar orden y nivel.
+
+## PUNTOS DE ACOPIO
+
+Crear y modificar.
+
+## ALIADOS
+
+Crear y modificar.
+
+## ENLACES EXTERNOS
+
+Crear y modificar.
+
+## EMPRESAS DE TRANSPORTE
+
+Crear y modificar.
+
+## MÉTODOS DE DONACIÓN
+
+Crear y modificar.
+
+## PREGUNTAS FRECUENTES
+
+Crear y modificar.
+
+## MENSAJES DE EMERGENCIA
+
+Crear y modificar.
+
+## FORMULARIOS
+
+Cuando sea viable, permitir activar/desactivar campos configurables.
+
+---
+
+# 33. BANNERS DE EMERGENCIA
+
+El administrador podrá crear mensajes.
+
+Ejemplo:
+
+🔴 URGENTE
+
+En este momento necesitamos principalmente pañales talla M y L.
+
+O:
+
+⚠️ IMPORTANTE
+
+El Banco Arquidiocesano no está recibiendo ropa actualmente.
+
+Campos:
+
+* título;
+* descripción;
+* nivel;
+* CTA;
+* URL;
+* fecha inicio;
+* fecha final;
+* prioridad;
+* activo.
+
+---
+
+# 34. ROLES DE ADMINISTRACIÓN
+
+No todos los usuarios deben tener todos los permisos.
+
+Crear roles:
+
+### SUPERADMIN
+
+Control total.
+
+### COORDINADOR
+
+Gestiona solicitudes y asignaciones.
+
+### VERIFICADOR
+
+Valida familias.
+
+### LOGÍSTICA
+
+Gestiona recogidas y entregas.
+
+### INVENTARIO
+
+Gestiona centros y productos.
+
+### COMUNICACIONES
+
+Puede editar contenido público.
+
+### CONSULTA
+
+Solo visualización.
+
+Implementar permisos mediante Supabase y RLS.
+
+---
+
+# 35. AUDITORÍA
+
+Toda acción administrativa relevante debe quedar registrada.
+
+Crear audit_logs.
+
+Registrar:
+
+* usuario;
+* acción;
+* entidad;
+* ID;
+* estado anterior;
+* estado nuevo;
+* timestamp.
+
+Esto es crítico.
+
+---
+
+# 36. BASE DE DATOS
+
+Diseñar correctamente el esquema.
+
+Como mínimo considerar tablas equivalentes a:
+
+profiles
+
+roles
+
+permissions
+
+user_roles
+
+households
+
+aid_requests
+
+aid_request_items
+
+aid_categories
+
+donation_offers
+
+donation_items
+
+matches
+
+deliveries
+
+pickup_requests
+
+distribution_centers
+
+inventory_items
+
+inventory_movements
+
+partners
+
+external_resources
+
+logistics_partners
+
+volunteers
+
+company_offers
+
+financial_donation_methods
+
+emergency_alerts
+
+homepage_content
+
+faqs
+
+site_settings
+
+notifications
+
+request_status_history
+
+audit_logs
+
+attachments
+
+No utilizar JSON indiscriminadamente cuando corresponda una estructura relacional.
+
+Crear migraciones.
+
+Foreign keys.
+
+Indexes.
+
+Constraints.
+
+created_at.
+
+updated_at.
+
+soft delete cuando tenga sentido.
+
+---
+
+# 37. SEGURIDAD
+
+Implementar Row Level Security.
+
+NO exponer service role key en frontend.
+
+Validar formularios en servidor.
+
+Aplicar:
+
+* sanitización;
+* rate limiting cuando sea posible;
+* validación de archivos;
+* límites de tamaño;
+* validación MIME;
+* protección contra cargas maliciosas.
+
+Datos públicos y privados deben estar claramente separados.
+
+---
+
+# 38. PRIVACIDAD
+
+Considerar la legislación colombiana de protección de datos.
+
+Implementar:
+
+* consentimiento;
+* política de tratamiento;
+* mínimos datos necesarios;
+* finalidad;
+* control de acceso;
+* eliminación cuando corresponda.
+
+Las fotografías privadas NO pueden exponerse mediante URLs públicas permanentes.
+
+Usar signed URLs cuando corresponda.
+
+---
+
+# 39. PREVENCIÓN DE FRAUDE
+
+Agregar herramientas administrativas para:
+
+* marcar solicitudes sospechosas;
+* detectar números repetidos;
+* detectar direcciones repetidas;
+* posibles duplicados;
+* solicitudes rechazadas;
+* observaciones.
+
+NO bloquear automáticamente a las personas.
+
+Mostrar coincidencias para revisión humana.
+
+---
+
+# 40. TRANSPARENCIA PÚBLICA
+
+Crear sección:
+
+# Así estamos ayudando
+
+Mostrar únicamente información agregada y anonimizada.
+
+Ejemplo:
+
+Familias registradas
+
+Familias atendidas
+
+Donaciones recibidas
+
+Ayudas entregadas
+
+Barrios alcanzados
+
+Voluntarios
+
+Empresas aliadas
+
+Evitar publicar información sensible.
+
+---
+
+# 41. MAPA DE SOLIDARIDAD
+
+Preparar una vista de mapa.
+
+Mostrar información agregada por sectores.
+
+NO casas individuales.
+
+Ejemplo:
+
+Chipre
+37 necesidades
+
+La Enea
+52 necesidades
+
+Villamaría
+28 necesidades
+
+Aplicar clustering.
+
+Posteriormente permitir:
+
+* puntos de acopio;
+* centros;
+* necesidades agregadas;
+* rutas.
+
+---
+
+# 42. "LO QUE MANIZALES NECESITA HOY"
+
+Esta sección debe ser extremadamente importante.
+
+Crear componente dinámico.
+
+Cada categoría:
+
+icono
+
+nombre
+
+prioridad
+
+cantidad
+
+barra o indicador
+
+CTA:
+
+**Quiero ayudar con esto**
+
+El administrador puede ordenar manualmente.
+
+También podrá determinar una cifra objetivo.
+
+Ejemplo:
+
+PAÑALES
+
+Tenemos 124
+
+Necesitamos 350
+
+35%
+
+---
+
+# 43. INTERACCIONES
+
+Incorporar microinteracciones elegantes.
+
+Ejemplos:
+
+Cuando una solicitud se envía correctamente:
+
+animación sutil de confirmación.
+
+Cuando una necesidad alcanza 100%:
+
+transición a:
+
+✓ Necesidad cubierta.
+
+Cuando alguien aporta:
+
+mensaje:
+
+❤️ Gracias. Tu ayuda ya comenzó su camino.
+
+No exagerar con animaciones.
+
+Priorizar rendimiento.
+
+---
+
+# 44. ACCESIBILIDAD
+
+Implementar:
+
+WCAG AA cuando sea posible.
+
+Contraste correcto.
+
+Labels.
+
+Navegación teclado.
+
+aria attributes.
+
+Focus states.
+
+Tamaños legibles.
+
+No depender exclusivamente del color para comunicar estados.
+
+---
+
+# 45. NAVEGACIÓN PÚBLICA
+
+Propuesta:
+
+Inicio
+
+Necesito ayuda
+
+Quiero aportar
+
+Fuera de Manizales
+
+Necesidades
+
+Puntos de recepción
+
+Aliados
+
+Transparencia
+
+Más
+
+En móvil considerar bottom navigation de máximo 4-5 acciones principales.
+
+No saturar navegación.
+
+---
+
+# 46. FOOTER
+
+Mostrar:
+
+Somos Manizales
+
+Información de emergencia
+
+Política de privacidad
+
+Tratamiento de datos
+
+Aliados
+
+Contacto
+
+Canales oficiales
+
+Redes sociales
+
+Aviso:
+
+> Somos Manizales es una herramienta de coordinación. Las emergencias médicas o de riesgo vital deben comunicarse directamente a los organismos oficiales de emergencia.
+
+Todos estos contenidos deben ser configurables.
+
+---
+
+# 47. BÚSQUEDA DE SOLICITUD
+
+Crear:
+
+## Consulta tu solicitud
+
+Introducir:
+
+SM-00281
+
+* mecanismo de verificación, por ejemplo últimos dígitos del celular o token seguro.
+
+No permitir enumerar IDs y acceder a información de otras personas.
+
+---
+
+# 48. WHATSAPP
+
+Preparar el sistema para futura integración.
+
+Eventos futuros:
+
+* solicitud recibida;
+* solicitud verificada;
+* ayuda asignada;
+* conductor en camino;
+* ayuda entregada.
+
+No implementar un proveedor falso.
+
+Crear abstraction/interface.
+
+Si no existen credenciales:
+
+usar sistema interno y dejar integración desactivada.
+
+---
+
+# 49. PAGOS / DONACIONES ECONÓMICAS
+
+NO improvisar una pasarela.
+
+Inicialmente el administrador podrá registrar:
+
+* nombre del canal;
+* banco;
+* tipo de cuenta;
+* número;
+* QR;
+* enlace oficial;
+* instrucciones.
+
+Crear cards seguras.
+
+Preparar arquitectura para integrar posteriormente:
+
+* Wompi;
+* Mercado Pago;
+* PayU;
+* Stripe u otro proveedor autorizado.
+
+Nunca almacenar datos de tarjetas.
+
+---
+
+# 50. CONCEPTO: COMPRAR EN MANIZALES DESDE OTRA CIUDAD
+
+Quiero destacar esta función.
+
+Cuando alguien esté en Bogotá, Medellín, Cali, Pereira o en otro país:
+
+En vez de enviar físicamente 10 kg de alimentos:
+
+podrá seleccionar:
+
+# Comprar en Manizales
+
+Ejemplo:
+
+Kit alimentos familia
+$XX.XXX
+
+Kit bebé
+$XX.XXX
+
+Kit higiene
+$XX.XXX
+
+El producto podrá ser suministrado por comercio aliado local.
+
+Esto:
+
+* reduce transporte;
+* acelera entrega;
+* ayuda al comercio local;
+* permite comprar según demanda.
+
+Preparar base de datos para:
+
+local_suppliers
+
+aid_kits
+
+kit_items
+
+orders
+
+Pero mantener este módulo desactivable hasta que existan comercios aliados y sistema de pago.
+
+---
+
+# 51. ALIANZA LOGÍSTICA
+
+Preparar una campaña futura:
+
+# Envío Solidario a Manizales
+
+El administrador podrá activar un operador logístico.
+
+Ejemplo de flujo:
+
+Donante registra paquete.
+
+↓
+
+Sistema genera instrucciones.
+
+↓
+
+Operador recoge o recibe paquete.
+
+↓
+
+Se crea número de guía.
+
+↓
+
+Sistema registra tracking.
+
+↓
+
+Llega al centro autorizado.
+
+↓
+
+Inventario recibe.
+
+No hardcodear empresas.
+
+Preparar integración mediante API/webhooks posteriormente.
+
+---
+
+# 52. FASES DE LA EMERGENCIA
+
+El sistema debe evolucionar.
+
+Crear variable:
+
+emergency_phase
+
+Valores iniciales:
+
+### RESPUESTA
+
+Alimentos, agua, higiene, primeros auxilios.
+
+### RECUPERACIÓN
+
+Colchones, muebles, electrodomésticos, reparación.
+
+### RECONSTRUCCIÓN
+
+Materiales, vivienda, empleo, apoyo económico.
+
+El administrador puede cambiar la fase.
+
+La home debe poder adaptar contenidos y categorías según la fase.
+
+---
+
+# 53. ARQUITECTURA DE CONTENIDO
+
+Nunca construir una interfaz que requiera modificar código para cambiar:
+
+“Necesitamos pañales”.
+
+Eso debe venir de base de datos.
+
+Principio:
+
+**Todo lo operativo debe ser configurable.**
+
+Código:
+
+estructura.
+
+Administración:
+
+contenido y operación.
+
+---
+
+# 54. EXPERIENCIA DE ADMIN
+
+El dashboard debe verse como una herramienta profesional.
+
+Desktop-first para administración.
+
+Sidebar.
+
+Header.
+
+Command search.
+
+Filtros.
+
+Tablas.
+
+Drawer de detalles.
+
+Acciones rápidas.
+
+Pero adaptar también para móvil.
+
+---
+
+# 55. BÚSQUEDA GLOBAL ADMINISTRATIVA
+
+Crear buscador:
+
+Buscar:
+
+SM-00281
+
+3001234567
+
+“La Enea”
+
+“pañales”
+
+“Felipe”
+
+Debe devolver resultados relevantes.
+
+---
+
+# 56. CENTRO DE OPERACIONES
+
+Crear pantalla especial:
+
+# CENTRO DE OPERACIONES
+
+Puede mostrarse en monitor grande.
+
+Indicadores de hoy.
+
+Necesidades críticas.
+
+Mapa.
+
+Recogidas.
+
+Entregas.
+
+Alertas.
+
+Inventario crítico.
+
+Actividad reciente.
+
+Debe actualizar datos periódicamente.
+
+---
+
+# 57. ANALYTICS
+
+Registrar eventos de forma respetuosa con la privacidad.
+
+Ejemplo:
+
+aid_request_started
+
+aid_request_completed
+
+donation_started
+
+donation_completed
+
+external_link_clicked
+
+pickup_requested
+
+out_of_city_help_started
+
+Preparar compatibilidad con Vercel Analytics o herramienta equivalente.
+
+---
+
+# 58. SEO Y SOCIAL
+
+Configurar:
+
+metadata.
+
+OpenGraph.
+
+Twitter cards.
+
+favicon.
+
+manifest.
+
+Imagen social.
+
+Título:
+
+Somos Manizales | Una ciudad ayudando a una ciudad
+
+Crear metadata dinámica cuando sea apropiado.
+
+---
+
+# 59. PERFORMANCE
+
+Objetivos:
+
+Lighthouse alto.
+
+Lazy loading.
+
+Next Image.
+
+Compresión.
+
+Evitar dependencias innecesarias.
+
+Server Components cuando tenga sentido.
+
+Caching correctamente diseñado.
+
+No almacenar contenido privado en caché pública.
+
+---
+
+# 60. ESTADOS DE ERROR
+
+Diseñar estados humanos.
+
+No:
+
+“Error 500”.
+
+Preferir:
+
+> Algo no salió como esperábamos. Tu información no se perdió. Intenta nuevamente.
+
+Cuando corresponda.
+
+Crear:
+
+empty states.
+
+loading states.
+
+offline considerations.
+
+retry mechanisms.
+
+---
+
+# 61. SEED DATA
+
+Crear información demo claramente identificada como DEMO para desarrollo.
+
+Pero crear mecanismo que permita eliminar todos los datos demo antes de producción.
+
+NO hacer pasar datos inventados como información real.
+
+---
+
+# 62. ESTRUCTURA DEL REPOSITORIO
+
+Crear estructura limpia.
+
+Ejemplo conceptual:
+
+app/
+
+components/
+
+features/
+
+lib/
+
+services/
+
+types/
+
+hooks/
+
+supabase/
+
+migrations/
+
+public/
+
+config/
+
+No crear componentes gigantes.
+
+Separar dominio:
+
+aid
+
+donations
+
+logistics
+
+inventory
+
+partners
+
+admin
+
+public-content
+
+---
+
+# 63. ENVIRONMENT VARIABLES
+
+Crear:
+
+.env.example
+
+Documentar todas las variables.
+
+Nunca subir secretos.
+
+Ejemplo:
+
+NEXT_PUBLIC_SUPABASE_URL=
+
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+SUPABASE_SERVICE_ROLE_KEY=
+
+NEXT_PUBLIC_SITE_URL=
+
+MAPBOX_TOKEN=
+
+etc.
+
+---
+
+# 64. DOCUMENTACIÓN
+
+Crear README completo.
+
+Incluir:
+
+1. instalación;
+2. Supabase;
+3. migraciones;
+4. variables;
+5. desarrollo local;
+6. creación primer administrador;
+7. despliegue Vercel;
+8. Storage;
+9. RLS;
+10. configuración inicial;
+11. activación de módulos.
+
+---
+
+# 65. CRITERIO DE PRODUCTO
+
+Antes de construir cualquier componente pregúntate:
+
+¿Una persona angustiada puede entender esto en menos de 5 segundos?
+
+¿Puede hacerlo con una sola mano desde su celular?
+
+¿Estamos solicitando información innecesaria?
+
+¿Protegemos su privacidad?
+
+¿La acción más importante es evidente?
+
+¿Un administrador puede cambiar esto después sin programar?
+
+Si alguna respuesta es NO, mejora la solución.
+
+---
+
+# 66. TONO DE LOS TEXTOS
+
+Humano.
+
+Simple.
+
+Esperanzador.
+
+Cercano.
+
+No utilizar lenguaje burocrático.
+
+Ejemplo correcto:
+
+## ¿Qué necesitas?
+
+Cuéntanos cómo podemos ayudarte. Tu información será revisada antes de ser compartida con nuestra red de apoyo.
+
+Ejemplo incorrecto:
+
+“Diligencie la información correspondiente para proceder con el registro del beneficiario.”
+
+---
+
+# 67. PRINCIPIO DE DIGNIDAD
+
+NO utilizar:
+
+“víctima necesitada”.
+
+“pobre”.
+
+“damnificado desesperado”.
+
+No convertir el sufrimiento en espectáculo.
+
+Preferir:
+
+familia
+
+persona
+
+hogar
+
+persona afectada
+
+comunidad
+
+necesidad
+
+La plataforma debe representar a las personas con dignidad.
+
+---
+
+# 68. MENSAJE PRINCIPAL
+
+Utilizar como concepto:
+
+# SOMOS MANIZALES
+
+## Cuando uno nos necesita, somos todos.
+
+Puede explorarse una variación mejor durante el diseño, pero conservar la idea de comunidad y pertenencia.
+
+Otra frase secundaria posible:
+
+> Una ciudad conectada para cuidar a su gente.
+
+---
+
+# 69. LO MÁS IMPORTANTE
+
+La plataforma debe sentirse increíblemente sencilla para el ciudadano, aunque por detrás tenga un sistema robusto.
+
+CIUDADANO:
+
+dos o tres decisiones claras.
+
+ADMINISTRACIÓN:
+
+gran capacidad de control.
+
+Ese contraste es deliberado.
+
+---
+
+# 70. ORDEN DE CONSTRUCCIÓN
+
+Construir progresivamente.
+
+## FASE A — FUNDAMENTOS
+
+* proyecto;
+* diseño;
+* Supabase;
+* esquema;
+* Auth;
+* RLS;
+* layout;
+* componentes.
+
+## FASE B — MVP PÚBLICO
+
+* Home;
+* Necesito ayuda;
+* Quiero aportar;
+* Fuera de Manizales;
+* puntos de acopio;
+* aliados;
+* consulta de solicitud.
+
+## FASE C — ADMINISTRACIÓN
+
+* dashboard;
+* solicitudes;
+* donaciones;
+* configuraciones;
+* categorías;
+* CMS;
+* aliados;
+* usuarios.
+
+## FASE D — OPERACIONES
+
+* matching;
+* logística;
+* inventario;
+* entregas;
+* trazabilidad.
+
+## FASE E — EXPANSIÓN
+
+* mapas;
+* WhatsApp;
+* logística externa;
+* comercios;
+* pagos;
+* analytics avanzado.
+
+No sacrificar arquitectura para construir rápido.
+
+Pero tampoco sobrediseñar funciones futuras que aún no tienen aliados.
+
+Crear interfaces y data models que permitan habilitarlas posteriormente.
+
+---
+
+# 71. PRIMERA EJECUCIÓN
+
+Empieza revisando el repositorio actual.
+
+Si está vacío:
+
+1. inicializa correctamente el proyecto;
+2. configura dependencias;
+3. crea sistema de diseño;
+4. crea estructura de Supabase;
+5. implementa esquema inicial;
+6. implementa Home mobile-first;
+7. implementa los dos flujos principales;
+8. implementa módulo Fuera de Manizales;
+9. implementa admin básico;
+10. conecta datos reales con Supabase.
+
+No construyas 50 pantallas estáticas antes de conectar la base de datos.
+
+Construye verticalmente:
+
+UI + lógica + datos + seguridad.
+
+---
+
+# 72. DECISIONES AUTÓNOMAS
+
+No me preguntes por decisiones pequeñas de desarrollo que puedas resolver correctamente.
+
+Toma buenas decisiones de:
+
+* arquitectura;
+* UX;
+* responsive;
+* validación;
+* estructura;
+* estados;
+* accesibilidad.
+
+Pregunta únicamente cuando una decisión pueda cambiar significativamente:
+
+* operación real;
+* seguridad;
+* dinero;
+* datos personales;
+* integraciones externas;
+* responsabilidades institucionales.
+
+---
+
+# 73. NO INVENTAR INFORMACIÓN
+
+Nunca inventes:
+
+* aliados;
+* cuentas bancarias;
+* teléfonos;
+* direcciones;
+* convenios;
+* empresas participantes;
+* estadísticas;
+* necesidades;
+* personas;
+* puntos de acopio.
+
+Cuando falte información real:
+
+crear campos administrables.
+
+En desarrollo utilizar claramente:
+
+DEMO.
+
+---
+
+# 74. RESULTADO FINAL ESPERADO
+
+Quiero terminar con una plataforma que pueda ser abierta desde un celular inmediatamente después de una emergencia y que permita entender en segundos:
+
+### Necesito ayuda.
+
+→ registrar mi necesidad.
+
+### Quiero ayudar.
+
+→ descubrir qué hace falta y cómo aportarlo.
+
+### Estoy fuera de Manizales.
+
+→ donar, comprar localmente, enviar o movilizar ayuda.
+
+Y detrás:
+
+un verdadero CENTRO DIGITAL DE COORDINACIÓN para administrar:
+
+necesidades + donaciones + familias + aliados + inventario + logística + entregas + voluntariado + información.
+
+No estamos construyendo solamente una página.
+
+Estamos construyendo una infraestructura digital de solidaridad para Manizales.
+
+Construye el producto pensando en esa responsabilidad.
+
+# SOMOS MANIZALES
+
+### Una ciudad conectada para cuidar a su gente.

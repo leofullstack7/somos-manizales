@@ -1,0 +1,15 @@
+# Somos Manizales — config mínima de CLI.
+# El proyecto remoto se crea/enlaza con `supabase link`.
+
+[project]
+id = ""
+
+[api]
+enabled = true
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true

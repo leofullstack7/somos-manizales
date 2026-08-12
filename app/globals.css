@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fdfbf7;
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-gradient-brand {
+    background-image: linear-gradient(90deg, #7a1e2e 0%, #d9694a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      #efe6d8 25%,
+      #f5efe5 37%,
+      #efe6d8 63%
+    );
+    background-size: 400% 100%;
+  }
+
+  /* Silueta de cordillera usada como divisor entre secciones */
+  .section-divider-mountains {
+    clip-path: polygon(
+      0 100%,
+      0 45%,
+      8% 30%,
+      16% 48%,
+      27% 15%,
+      38% 42%,
+      50% 20%,
+      62% 46%,
+      74% 12%,
+      86% 40%,
+      100% 25%,
+      100% 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
