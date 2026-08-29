@@ -31,6 +31,7 @@ export interface PuntoDeAcopio {
   direccion: string;
   telefono?: string;
   horario: string;
+  fotoUrl?: string;
   recibe: string[];
   noRecibe: string[];
   abierto: boolean;
@@ -43,6 +44,7 @@ export interface AliadoExterno {
   cta: string;
   url: string;
   icono: string;
+  imagenUrl?: string;
   destacado?: boolean;
 }
 

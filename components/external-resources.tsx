@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getIcon } from "@/components/icon-map";
@@ -27,20 +28,33 @@ export function ExternalResources({ recursos }: { recursos: AliadoExterno[] }) {
                 href={r.url}
                 target="_blank"
                 className={cn(
-                  "group flex items-start gap-4 rounded-3xl border border-sm-border bg-sm-white p-6 shadow-card transition-transform hover:-translate-y-0.5",
+                  "group overflow-hidden rounded-3xl border border-sm-border bg-sm-white shadow-card transition-transform hover:-translate-y-0.5",
                   r.destacado && i % 2 === 0 && "rotate-[-0.5deg]"
                 )}
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sm-terracota-soft">
-                  <Icon className="h-6 w-6 text-sm-red" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-bold text-sm-ink">{r.titulo}</h3>
-                  <p className="mt-1 text-sm text-sm-inksoft">{r.descripcion}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-sm-red">
-                    {r.cta}
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
+                {r.imagenUrl && (
+                  <div className="relative h-36 w-full">
+                    <Image
+                      src={r.imagenUrl}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div className="flex items-start gap-4 p-6">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sm-terracota-soft">
+                    <Icon className="h-6 w-6 text-sm-red" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-bold text-sm-ink">{r.titulo}</h3>
+                    <p className="mt-1 text-sm text-sm-inksoft">{r.descripcion}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-sm-red">
+                      {r.cta}
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
                 </div>
               </Link>
             );
