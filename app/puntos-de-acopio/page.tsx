@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Check, X, Clock } from "lucide-react";
 import { getPuntosDeAcopio } from "@/lib/queries";
 
@@ -29,53 +30,66 @@ export default async function PuntosDeAcopioPage() {
           {puntos.map((p) => (
             <div
               key={p.id}
-              className="rounded-3xl border border-sm-border bg-sm-white p-6 shadow-card md:p-8"
+              className="overflow-hidden rounded-3xl border border-sm-border bg-sm-white shadow-card"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-bold text-sm-ink">{p.nombre}</h2>
-                  <p className="text-sm text-sm-inksoft">{p.organizacion}</p>
+              {p.fotoUrl && (
+                <div className="relative h-44 w-full md:h-52">
+                  <Image
+                    src={p.fotoUrl}
+                    alt={`Foto de ${p.nombre}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 896px"
+                    className="object-cover"
+                  />
                 </div>
-                <span
-                  className={
-                    p.abierto
-                      ? "rounded-full bg-sm-green-soft px-3 py-1 text-xs font-semibold text-sm-green"
-                      : "rounded-full bg-sm-critical/10 px-3 py-1 text-xs font-semibold text-sm-critical"
-                  }
-                >
-                  {p.abierto ? "Abierto" : "Cerrado"}
-                </span>
-              </div>
-
-              <p className="mt-3 flex items-center gap-2 text-sm text-sm-inksoft">
-                <Clock className="h-4 w-4" /> {p.horario}
-              </p>
-              <p className="mt-1 text-sm text-sm-inksoft">{p.direccion}</p>
-
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-sm-green">
-                    Recibe
-                  </p>
-                  <ul className="space-y-1">
-                    {p.recibe.map((r) => (
-                      <li key={r} className="flex items-center gap-2 text-sm text-sm-ink">
-                        <Check className="h-4 w-4 text-sm-green" /> {r}
-                      </li>
-                    ))}
-                  </ul>
+              )}
+              <div className="p-6 md:p-8">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-lg font-bold text-sm-ink">{p.nombre}</h2>
+                    <p className="text-sm text-sm-inksoft">{p.organizacion}</p>
+                  </div>
+                  <span
+                    className={
+                      p.abierto
+                        ? "rounded-full bg-sm-green-soft px-3 py-1 text-xs font-semibold text-sm-green"
+                        : "rounded-full bg-sm-critical/10 px-3 py-1 text-xs font-semibold text-sm-critical"
+                    }
+                  >
+                    {p.abierto ? "Abierto" : "Cerrado"}
+                  </span>
                 </div>
-                <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-sm-critical">
-                    No recibe
-                  </p>
-                  <ul className="space-y-1">
-                    {p.noRecibe.map((r) => (
-                      <li key={r} className="flex items-center gap-2 text-sm text-sm-ink">
-                        <X className="h-4 w-4 text-sm-critical" /> {r}
-                      </li>
-                    ))}
-                  </ul>
+
+                <p className="mt-3 flex items-center gap-2 text-sm text-sm-inksoft">
+                  <Clock className="h-4 w-4" /> {p.horario}
+                </p>
+                <p className="mt-1 text-sm text-sm-inksoft">{p.direccion}</p>
+
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-sm-green">
+                      Recibe
+                    </p>
+                    <ul className="space-y-1">
+                      {p.recibe.map((r) => (
+                        <li key={r} className="flex items-center gap-2 text-sm text-sm-ink">
+                          <Check className="h-4 w-4 text-sm-green" /> {r}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-sm-critical">
+                      No recibe
+                    </p>
+                    <ul className="space-y-1">
+                      {p.noRecibe.map((r) => (
+                        <li key={r} className="flex items-center gap-2 text-sm text-sm-ink">
+                          <X className="h-4 w-4 text-sm-critical" /> {r}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>

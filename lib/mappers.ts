@@ -46,6 +46,7 @@ export function mapPunto(row: Record<string, unknown>): PuntoDeAcopio {
     direccion: String(row.direccion ?? ""),
     telefono: row.telefono ? String(row.telefono) : undefined,
     horario: String(row.horario ?? ""),
+    fotoUrl: row.foto_url ? String(row.foto_url) : undefined,
     recibe: Array.isArray(row.categorias_recibe)
       ? (row.categorias_recibe as string[])
       : [],
@@ -64,6 +65,7 @@ export function mapRecurso(row: Record<string, unknown>): AliadoExterno {
     cta: String(row.cta ?? "Ver más"),
     url: String(row.url ?? "#"),
     icono: String(row.icono ?? "Sparkles"),
+    imagenUrl: row.imagen_url ? String(row.imagen_url) : undefined,
     destacado: Boolean(row.destacado),
   };
 }

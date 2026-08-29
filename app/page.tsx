@@ -5,6 +5,7 @@ import { StatsSection } from "@/components/stats-section";
 import { NeedsToday } from "@/components/needs-today";
 import { ExternalResources } from "@/components/external-resources";
 import {
+  categoriasParaHome,
   getAlertas,
   getCategorias,
   getIndicadores,
@@ -27,7 +28,7 @@ export default async function HomePage() {
       <Hero />
       <MountainDivider />
       <StatsSection indicadores={indicadores} />
-      <NeedsToday categorias={categorias} />
+      <NeedsToday categorias={categoriasParaHome(categorias)} />
       <MountainDivider flip />
       <ExternalResources recursos={recursos} />
     </>

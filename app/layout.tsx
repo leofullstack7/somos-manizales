@@ -19,14 +19,28 @@ const bodyFont = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ),
   title: "Somos Manizales | Una ciudad ayudando a una ciudad",
   description:
     "Una red para conectar a quienes necesitan ayuda en Manizales con quienes pueden brindarla.",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  },
   openGraph: {
     title: "Somos Manizales",
     description: "Cuando uno nos necesita, somos todos.",
     locale: "es_CO",
     type: "website",
+    images: [
+      {
+        url: "/images/manizales-panorama.jpg",
+        width: 1920,
+        height: 1440,
+        alt: "Panorámica de Manizales",
+      },
+    ],
   },
 };
 
